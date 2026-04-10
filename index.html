@@ -1,1 +1,291 @@
-../fitness/coding/index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitUp App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); }
+        .hide-scroll::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-gray-50 flex justify-center items-center min-h-screen">
+
+    <div class="w-[375px] h-[812px] bg-white rounded-[3rem] shadow-2xl overflow-hidden relative border-[8px] border-gray-900">
+        
+        <div id="view-practice" class="absolute inset-0 z-10">
+            <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&q=80');">
+                <div class="absolute inset-0 bg-black/40"></div>
+            </div>
+
+            <div class="relative h-full p-6 flex flex-col text-white">
+                <div class="flex justify-between items-start mt-8">
+                    <div>
+                        <h1 class="text-4xl font-bold leading-tight">My<br>Workout</h1>
+                        <p class="text-sm opacity-80 mt-1">Squat Form Analysis</p>
+                    </div>
+                    <div class="space-y-4">
+                        <button class="w-12 h-12 rounded-full bg-white/20 backdrop-blur flex items-center justify-center">
+                            <i data-lucide="heart" class="w-6 h-6 fill-rose-400 text-rose-400"></i>
+                        </button>
+                        <button class="w-12 h-12 rounded-full bg-white/20 backdrop-blur flex items-center justify-center">
+                            <i data-lucide="refresh-cw" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex-grow flex items-center justify-center relative">
+                    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 text-center">
+                         <div class="flex items-center gap-2 mb-2 bg-black/30 px-3 py-1 rounded-full">
+                            <span class="w-3 h-3 bg-yellow-400 rounded-full animate-pulse"></span>
+                            <span class="text-xs font-semibold">Keep back straight</span>
+                         </div>
+                    </div>
+                    <svg class="w-48 h-64 opacity-70" viewBox="0 0 100 100">
+                        <circle cx="50" cy="20" r="2" fill="yellow" />
+                        <line x1="50" y1="20" x2="50" y2="40" stroke="white" stroke-dasharray="2" />
+                        <rect x="40" y="40" width="20" height="2" fill="#FFB6C1" />
+                        <line x1="40" y1="40" x2="38" y2="70" stroke="#00BFFF" stroke-width="1" />
+                        <line x1="60" y1="40" x2="62" y2="70" stroke="#00BFFF" stroke-width="1" />
+                    </svg>
+                </div>
+
+                <div class="mb-12">
+                    <div class="text-center mb-4">
+                        <span class="text-6xl font-bold tracking-tighter opacity-40">00:23</span>
+                    </div>
+                    
+                    <div class="flex justify-between text-[10px] uppercase tracking-widest opacity-60 mb-2 px-2">
+                        <span>Total Time</span>
+                        <span>Completed</span>
+                    </div>
+                    
+                    <div class="w-full h-1 bg-white/30 rounded-full mb-8 overflow-hidden">
+                        <div class="w-1/3 h-full bg-white"></div>
+                    </div>
+
+                    <div class="flex items-center justify-between px-8">
+                        <button class="text-sm font-semibold opacity-70">Prev</button>
+                        <button class="w-16 h-16 bg-white/20 backdrop-blur-xl rounded-full flex items-center justify-center border border-white/30">
+                            <i data-lucide="pause" class="w-8 h-8 fill-white"></i>
+                        </button>
+                        <button class="text-sm font-semibold opacity-70">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-nutrition" class="absolute inset-0 bg-gray-50 z-20 hidden flex flex-col p-6 overflow-y-auto hide-scroll">
+            <div class="flex justify-between items-center mt-6 mb-8">
+                <h1 class="text-3xl font-bold text-gray-800">Nutrition<br>Plan</h1>
+                <button class="p-2 border rounded-xl"><i data-lucide="sliders-horizontal" class="w-5 h-5"></i></button>
+            </div>
+
+            <div class="bg-white p-5 rounded-3xl shadow-sm mb-6 border border-gray-100">
+                <div class="flex justify-between items-end mb-4">
+                    <h3 class="font-bold text-lg">Daily Goals</h3>
+                    <span class="text-xs text-gray-400">1450 kcal left</span>
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-gray-400">Protein</span>
+                            <span class="font-bold">45g</span>
+                        </div>
+                        <div class="h-1.5 w-full bg-gray-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-rose-300 w-3/4"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-gray-400">Carbs</span>
+                            <span class="font-bold">120g</span>
+                        </div>
+                        <div class="h-1.5 w-full bg-gray-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-blue-300 w-1/2"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-gray-400">Fats</span>
+                            <span class="font-bold">30g</span>
+                        </div>
+                        <div class="h-1.5 w-full bg-gray-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-yellow-300 w-4/5"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex gap-2 mb-6">
+                <button class="px-4 py-2 bg-gray-800 text-white rounded-xl text-sm font-medium">All Meals</button>
+                <button class="px-4 py-2 border border-gray-200 rounded-xl text-sm font-medium">Breakfast</button>
+                <button class="px-4 py-2 border border-gray-200 rounded-xl text-sm font-medium">Lunch</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 pb-24">
+                <div class="bg-white rounded-3xl p-3 shadow-sm border border-gray-100 relative">
+                    <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=300" class="w-full h-32 object-cover rounded-2xl mb-3">
+                    <span class="absolute top-5 right-5 text-[10px] font-bold text-white bg-black/20 backdrop-blur px-2 py-0.5 rounded-full">320 kcal</span>
+                    <h4 class="font-bold text-sm leading-tight">Avocado Egg Toast</h4>
+                    <p class="text-[10px] text-gray-400 mt-1">High Protein</p>
+                    <button class="absolute bottom-3 right-3 w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="bg-white rounded-3xl p-3 shadow-sm border border-gray-100 relative">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300" class="w-full h-32 object-cover rounded-2xl mb-3">
+                    <span class="absolute top-5 right-5 text-[10px] font-bold text-white bg-black/20 backdrop-blur px-2 py-0.5 rounded-full">450 kcal</span>
+                    <h4 class="font-bold text-sm leading-tight">Quinoa Veggie Bowl</h4>
+                    <p class="text-[10px] text-gray-400 mt-1">Vegan • Iron</p>
+                    <button class="absolute bottom-3 right-3 w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="bg-white rounded-3xl p-3 shadow-sm border border-gray-100 relative">
+                    <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=300" class="w-full h-32 object-cover rounded-2xl mb-3">
+                    <span class="absolute top-5 right-5 text-[10px] font-bold text-white bg-black/20 backdrop-blur px-2 py-0.5 rounded-full">510 kcal</span>
+                    <h4 class="font-bold text-sm leading-tight">Grilled Lemon Salmon</h4>
+                    <p class="text-[10px] text-gray-400 mt-1">Omega 3 • Low Carb</p>
+                    <button class="absolute bottom-3 right-3 w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-profile" class="absolute inset-0 bg-gray-50 z-30 hidden flex flex-col p-6 overflow-y-auto hide-scroll">
+            <div class="flex justify-between items-start mt-6 mb-8">
+                <h1 class="text-3xl font-bold text-gray-800 leading-none">Daily<br>Activity</h1>
+                <button class="p-2 bg-gray-100 rounded-full"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <div class="bg-white p-6 rounded-[2.5rem] shadow-sm mb-6 border border-gray-100 text-center relative pt-16 mt-10">
+                <div class="absolute -top-12 left-1/2 -translate-x-1/2">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200" class="w-24 h-24 rounded-full border-4 border-white shadow-lg object-cover">
+                        <button class="absolute bottom-0 right-0 w-8 h-8 bg-rose-400 text-white rounded-full flex items-center justify-center border-2 border-white">
+                            <i data-lucide="camera" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex gap-2 mb-6">
+                    <button class="flex-grow py-2 border rounded-full text-xs font-semibold bg-gray-50">Personal Info</button>
+                    <button class="p-2 border rounded-full bg-gray-50"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
+                    <button class="p-2 border rounded-full bg-gray-50"><i data-lucide="more-horizontal" class="w-4 h-4"></i></button>
+                </div>
+
+                <div class="space-y-3 mb-6">
+                    <div class="bg-zinc-800 text-white p-3 rounded-xl text-left">
+                        <p class="text-[10px] text-zinc-400 uppercase font-bold">Full Name</p>
+                        <p class="text-sm font-semibold">Sarah Jenkins</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="flex-1 bg-zinc-800 text-white p-3 rounded-xl text-left flex justify-between items-center">
+                            <div>
+                                <p class="text-[10px] text-zinc-400 uppercase font-bold">Age</p>
+                                <p class="text-sm font-semibold">28</p>
+                            </div>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-zinc-500"></i>
+                        </div>
+                        <div class="flex-1 bg-zinc-800 text-white p-3 rounded-xl text-left">
+                            <p class="text-[10px] text-zinc-400 uppercase font-bold">Height</p>
+                            <p class="text-sm font-semibold">5'7"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-left mb-4">
+                    <div class="flex justify-between items-baseline">
+                        <h2 class="text-3xl font-bold">145 lbs</h2>
+                        <span class="text-xs text-gray-400">Target: 130 lbs</span>
+                    </div>
+                    <p class="text-xs text-gray-400">Current weight</p>
+                </div>
+                
+                <div class="h-2 w-full bg-gray-100 rounded-full flex overflow-hidden mb-8">
+                    <div class="h-full bg-rose-300 w-3/5"></div>
+                    <div class="h-full bg-blue-300 w-1/5"></div>
+                    <div class="h-full bg-yellow-300 w-1/10"></div>
+                    <div class="h-full bg-zinc-800 w-1/10"></div>
+                </div>
+
+                <button class="w-full py-4 bg-rose-200 text-rose-900 font-bold rounded-2xl hover:bg-rose-300 transition-colors">
+                    Save Profile
+                </button>
+            </div>
+
+            <div class="bg-white p-6 rounded-[2rem] shadow-sm mb-6 border border-gray-100">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h3 class="font-bold text-lg">Daily steps</h3>
+                        <p class="text-xs text-gray-400">Today, May 12</p>
+                    </div>
+                    <i data-lucide="more-horizontal" class="text-gray-400"></i>
+                </div>
+                <div class="flex justify-between items-end">
+                    <div class="text-2xl font-bold">3128<span class="text-gray-300 text-lg font-medium">/10k</span></div>
+                    <div class="text-3xl font-bold">31%</div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-[2rem] border border-gray-100 divide-y mb-10">
+                <div class="p-4 flex justify-between items-center">
+                    <span class="text-sm font-medium">Your FitUp QR code</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+                </div>
+                <div class="p-4 flex justify-between items-center">
+                    <span class="text-sm font-medium">Add FitUp to your socials</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+                </div>
+            </div>
+        </div>
+
+        <nav class="absolute bottom-0 left-0 right-0 h-20 bg-white/80 backdrop-blur-lg border-t flex items-center justify-around px-6 z-50">
+            <button onclick="switchView('practice')" class="nav-btn text-gray-400 p-2">
+                <i data-lucide="dumbbell" class="w-6 h-6"></i>
+            </button>
+            <button onclick="switchView('nutrition')" class="nav-btn text-gray-400 p-2">
+                <i data-lucide="utensils" class="w-6 h-6"></i>
+            </button>
+            <button onclick="switchView('profile')" class="nav-btn text-gray-800 p-2 bg-gray-100 rounded-full">
+                <i data-lucide="user" class="w-6 h-6"></i>
+            </button>
+            <div class="absolute -top-6 left-1/2 -translate-x-1/2">
+                <button class="w-14 h-14 bg-gray-900 text-white rounded-full flex items-center justify-center shadow-xl border-4 border-white">
+                    <i data-lucide="camera" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // View Switcher Logic
+        function switchView(viewName) {
+            const views = ['practice', 'nutrition', 'profile'];
+            views.forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+            });
+            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+            
+            // Basic indicator update for demo
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-gray-800', 'bg-gray-100', 'rounded-full');
+                btn.classList.add('text-gray-400');
+            });
+            // (In a real app, logic here would target specific indices)
+        }
+
+        // Default to showing Profile for the full visual experience
+        switchView('profile');
+    </script>
+</body>
+</html>
